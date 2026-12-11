@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GenUI Canvas</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+<script defer src="connection.js"></script>
+<script defer src="live.js"></script>
+<script defer src="multimodal.js"></script>
+</head>
+<body>
+<header><div class="brand"><span class="logo" aria-hidden="true">▧</span> GenUI Canvas</div>
+<details id="connection">
+<summary class="icon-button" aria-label="API 设置" title="API 设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="8" cy="7" r="2.5"/><circle cx="16" cy="17" r="2.5"/></svg></summary>
+<div class="settings-panel"><div class="settings-heading"><h2>API 设置</h2><span id="mode"></span></div>
+<div class="settings">
+<label for="provider">服务</label>
+<select id="provider">
+<option value="demo">免费示例 · 无需 Key</option>
+<option value="openrouter">OpenRouter · 免费模型</option>
+<option value="openai">OpenAI</option>
+<option value="ollama">Ollama · 本地免费</option>
+<option value="custom">自定义 Endpoint</option>
+</select>
+<div id="provider-fields" class="settings" hidden>
+<label for="endpoint">Endpoint / Base URL</label>
+<input id="endpoint" type="url" autocomplete="off" spellcheck="false">
+<label for="protocol">接口格式</label>
+<select id="protocol"><option value="responses">Responses</option><option value="chat/completions">Chat Completions</option></select>
+<label for="api-key">API Key</label>
+<input id="api-key" type="password" autocomplete="off" spellcheck="false">
+<label for="model">API 模型 ID</label>
+<input id="model" spellcheck="false">
+</div>
+<small id="provider-tip"></small>
+<details id="audio-settings">
+<summary>语音转写连接</summary>
+<div class="settings">
+<label for="audio-endpoint">转写 Endpoint / Base URL</label>
+<input id="audio-endpoint" type="url" placeholder="https://api.openai.com/v1">
+<label for="audio-model">转写模型</label>
+<input id="audio-model" value="gpt-4o-mini-transcribe">
+<label for="audio-key">转写 API Key</label>
+<input id="audio-key" type="password" autocomplete="off">
+<small>仅当转写和生成使用相同 API 地址时，才会默认使用生成 Key。</small>
+</div>
+</details>
+<small>Key 仅在当前会话使用。请求直接发给填写的服务。</small>
+</div>
+<button id="reset" type="button" class="quiet">清空画布</button>
+</div></details></header>
+<main aria-label="画布">
+<div class="canvas-meta"><span id="version" aria-live="polite"></span><div id="examples" class="examples" aria-label="免费示例"></div></div>
+<div id="surface">
+<div class="empty"><span class="empty-icon" aria-hidden="true">▧</span><h1>你的画布</h1><p>说出你想做的事，或把文件拖到这里。</p><div class="empty-actions"><button id="start" type="button">体验免费示例</button><button id="empty-prompt" type="button" class="quiet">输入需求</button></div></div>
+</div>
+</main>
+<section class="dock" aria-label="画布输入">
+<div id="edit-target" hidden></div>
+<div id="attachments" aria-label="待发送附件"></div>
+<div class="dock-row">
+<button id="record" type="button" class="icon-button" aria-pressed="false" aria-label="开始录音" title="语音输入"><svg class="mic-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-3 0h6"/></svg><span class="stop-icon" aria-hidden="true">■</span></button>
+<button id="toggle-prompt" type="button" class="quiet" aria-expanded="false" aria-controls="prompt-form">输入需求</button>
+<form id="prompt-form" hidden><label for="prompt" class="sr">输入提示词</label><input id="prompt" autocomplete="off" placeholder="创建或修改画布…"><button type="submit">发送</button></form>
+<button id="attach" type="button" class="icon-button" aria-label="上传文件" title="上传文件"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.5l5.8-5.8a3 3 0 0 1 4.2 4.2l-7.2 7.2a4.5 4.5 0 0 1-6.4-6.4l7.4-7.4m-3 9.8 6-6"/></svg></button>
+<input id="files" type="file" hidden multiple accept=".pdf,.txt,.md,.csv,.json,.png,.jpg,.jpeg,.webp">
+</div>
+<small id="request-status" role="status"></small>
+</section>
+<div id="drop-overlay" hidden aria-hidden="true"><div>松开以添加文件</div></div>
+</body>
+</html>

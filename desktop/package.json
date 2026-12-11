@@ -1,0 +1,7 @@
+{
+  "name": "genui-canvas",
+  "productName": "GenUI Canvas",
+  "version": "1.2.0",
+  "main": "main.cjs",
+  "private": true
+}
